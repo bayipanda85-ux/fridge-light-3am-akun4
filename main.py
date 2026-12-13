@@ -62,12 +62,25 @@ def write_entry(line: str) -> str:
     return path
 
 
+def dawn_report(line: str) -> str:
+    """One-line summary the light would leave on the kitchen table.
+
+    Added on revision: the first draft only printed the testimony
+    rows; a closing verdict makes the console output read like the
+    morning-after report the brief implies, without touching the
+    entered line itself.
+    """
+    headroom = MAX_CHARS - len(line)
+    return f"verdict: guilty, well lit, {headroom} chars to spare"
+
+
 def main() -> None:
     line = check(LINE)
     path = write_entry(line)
     print(f"{line} ({len(line)} chars) -> {path}")
     for label, detail in testimony():
         print(f"  {label}: {detail}")
+    print(f"  {dawn_report(line)}")
 
 
 if __name__ == "__main__":
